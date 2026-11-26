@@ -44,7 +44,7 @@ int main()
 
     int opcao, opcaoCadastro, opcaoConsulta;
     int opcaoConsultaLivro, opcaoConsultaUsuario;
-    int opcaoAtualizacao, opcaoExclusao;
+    int opcaoAtualizacao, opcaoExclusao, opcaoEstatistica;
     int code;
 
     char email[100];
@@ -60,6 +60,7 @@ int main()
                "4 - Exclusao\n"
                "5 - Emprestimo\n"
                "6 - Devolucao\n"
+               "7 - Estatisticas\n"
                "0 - Sair\n"
                "Escolha uma opcao: ");
 
@@ -111,6 +112,7 @@ int main()
                                 break;
 
                             book.status = 0;
+                            book.emp = 0;
                             strcpy(book.email, "");
 
                             insertBook(&books, book);
@@ -129,6 +131,7 @@ int main()
                             if (scanf("%99s", user.email) != 1)
                                 break;
 
+                            user.emp = 0;
                             insertUser(&users, user);
                             break;
                         }
@@ -442,7 +445,48 @@ int main()
                 if (scanf("%d", &code) != 1)
                     break;
 
-                returnBook(books, code);
+                returnBook(books, users, code);
+                break;
+            }
+
+            // ========== ESTATISTICAS ==========
+            case 7:
+            {
+                do
+                {
+                    printf("\n========== ESTATISTICAS ==========\n"
+                           "1 - Livro mais emprestado\n"
+                           "2 - Usuario com mais emprestimos ativos\n"
+                           "0 - Voltar\n"
+                           "Escolha uma opcao: ");
+
+                    if (scanf("%d", &opcaoEstatistica) != 1)
+                    {
+                        printf("Entrada invalida!\n");
+                        break;
+                    }
+
+                    switch (opcaoEstatistica)
+                    {
+                        case 1:
+                            mostBorrowedBook(books);
+                            break;
+
+                        case 2:
+                            mostActiveUser(users);
+                            break;
+
+                        case 0:
+                            printf("Voltando ao menu principal...\n");
+                            break;
+
+                        default:
+                            printf("Opcao invalida!\n");
+                            break;
+                    }
+
+                } while (opcaoEstatistica != 0);
+
                 break;
             }
 

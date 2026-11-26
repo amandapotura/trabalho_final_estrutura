@@ -220,6 +220,9 @@ void loanBook(ListBook *books, ListUser *users, int code, char email[])
                 {
                     auxBook->info.status = 1;
                     strcpy(auxBook->info.email, email);
+                    auxBook->info.emp++; // Total de emprestimos do livro
+                    auxUser->info.emp++; //Emprestimos ativos do usuario
+
                     printf("Sucesso! Livro %s emprestado para %s\n", auxBook->info.title, auxUser->info.email);
                     return;
                 }
@@ -250,29 +253,38 @@ int hasLoans(ListBook *list, char email[])
     return 0;
 }
 
-void returnBook(ListBook *list, int code)
+void returnBook(ListBook *list, ListUser *user, int code)
 {
-    ListBook *aux = list;
+    ListBook *auxBook = list;
+    ListUser *auxUser = user;
 
-    while(aux!=NULL)
+    while(auxBook!=NULL)
     {
-        if(aux->info.code==code)
+        if(auxBook->info.code==code)
         {
-            if(aux->info.status==0)
+            if(auxBook->info.status==0)
             {
                 printf("Este livro nao esta emprestado.\n");
                 return;
             }
-            if(aux->info.status==1)
+            if(auxBook->info.status==1)
             {
-                aux->info.status=0;
-                strcpy(aux->info.email,"");
+                while(auxUser != NULL){
+                    if(strcmp(auxBook->info.email,auxUser->info.email)==0)
+                    {
+                        auxUser->info.emp--; // Reduz os emprestimos ativos
+                        break; 
+                    }
+                    auxUser = auxUser->next;
+                }
+                auxBook->info.status=0;
+                strcpy(auxBook->info.email,"");
                 printf("Livro devolvido com sucesso.\n");
                 return;
             }
         }
 
-        aux=aux->next;
+        auxBook=auxBook->next;
     }
     printf("Livro nao encontrado!\n");
 }
@@ -309,4 +321,35 @@ void freeListBook(ListBook **list)
         aux=prox;
     }
     *list=NULL;
+}
+
+void mostBorrowedBook(ListBook *list)
+{
+    ListBook *aux = list;
+    ListBook *maior = list;
+
+    if(aux == NULL)
+    {
+        printf("Nenhum livro cadastrado!\n");
+        return;
+    }
+
+    while(aux != NULL)
+    {
+        if(aux->info.emp > maior->info.emp)
+        {
+            maior = aux;
+        }
+        aux = aux->next;
+    }
+
+    if(maior->info.emp == 0)
+    {
+        printf("Nenhum livro foi emprestado.\n");
+        return;
+    }
+
+    printf("Livro mais emprestado: %s\n"
+            "Quantidade de emprestimos: %d\n", 
+            maior->info.title, maior->info.emp);
 }

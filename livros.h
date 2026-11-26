@@ -10,6 +10,7 @@ struct book
     int code;
     int status; // 0 está disponível e 1 está emprestado
     char email[100];
+    int emp; //qnt de emprestimos realizado
 };
 typedef struct book Book;
 
@@ -28,8 +29,9 @@ void updateBook(ListBook *, int);
 void removeBook(ListBook **, int);
 int hasLoans(ListBook *, char []);
 void loanBook(ListBook *, ListUser *, int, char []);
-void returnBook(ListBook *, int);
+void returnBook(ListBook *, ListUser*, int);
 void consultLoans(ListBook *, char []);
 void freeListBook(ListBook **);
+void mostBorrowedBook(ListBook *);
 
 #endif

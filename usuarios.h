@@ -5,6 +5,7 @@ struct user
 {
     char name[100];
     char email[100];
+    int emp;
 };
 typedef struct user User;
 
@@ -22,5 +23,6 @@ void consultUserName(ListUser *, char []);
 void updateUser(ListUser *, char []);
 void removeUser(ListUser **, char []);
 void freeListUser(ListUser **);
+void mostActiveUser(ListUser *);
 
 #endif

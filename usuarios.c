@@ -54,7 +54,7 @@ void consultUserEmail(ListUser *list, char email[])
         }
         aux=aux->next;
     }
-    printf("Usuario nao encontrado!\n");
+    printf("Usuario nao cadastrado!\n");
 }
 
 void consultUserName(ListUser *list, char name[])
@@ -73,7 +73,7 @@ void consultUserName(ListUser *list, char name[])
         aux=aux->next;
     }
     if(encontrou==0)
-    printf("Usuario nao encontrado!\n");
+    printf("Usuario nao cadastrado!\n");
 }
 
 void updateUser(ListUser *list, char email[])
@@ -141,4 +141,35 @@ void freeListUser(ListUser **list)
         aux=prox;
     }
     *list=NULL;
+}
+
+void mostActiveUser(ListUser *list)
+{
+    ListUser *aux = list;
+    ListUser *maior = list;
+
+    if(aux == NULL)
+    {
+        printf("A lista está vazia.\n");
+        return;
+    }
+
+    while(aux != NULL)
+    {
+        if(aux->info.emp > maior->info.emp)
+        {
+            maior = aux;
+        } 
+        aux = aux->next;
+    }
+
+    if (maior->info.emp == 0)
+    {
+        printf("Nenhum emprestimo ativo.\n");
+        return;
+    }
+
+    printf("Nome do usuario: %s\n"
+            "Quantidade de emprestimos: %d\n", 
+            maior->info.name, maior->info.emp);
 }
