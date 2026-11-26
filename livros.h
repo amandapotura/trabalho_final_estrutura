@@ -23,6 +23,7 @@ void consultBook(ListBook *, int);
 void consultBookAuthor(ListBook *, char []);
 void updateBook(ListBook *, int);
 void removeBook(ListBook **, int);
+int hasLoans(ListBook *, char []);
 void loanBook(ListBook *, ListUser *, int, char []);
 void returnBook(ListBook *, int);
 void consultLoans(ListBook *, char []);

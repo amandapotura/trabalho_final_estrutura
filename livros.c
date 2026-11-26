@@ -159,9 +159,15 @@ void removeBook(ListBook **list, int code)
 
     ListBook *aux = *list;
     ListBook *ant = NULL;
+
     
     if(aux->info.code == code) //remove o primeiro livro da lista
     {
+        if(aux->info.status == 1)
+        {
+            printf("Nao é possivel excluir um livro emprestado.\n");
+            return;
+        }
         *list = aux->next;
         free(aux);
         return;
@@ -179,6 +185,12 @@ void removeBook(ListBook **list, int code)
         return;
     }
     
+    if(aux->info.status == 1)
+    {
+        printf("Nao é possivel excluir um livro emprestado.\n");
+        return;
+    }
+
     ant->next=aux->next;
     free(aux);
 
@@ -219,6 +231,21 @@ void loanBook(ListBook *books, ListUser *users, int code, char email[])
         
     }
     printf("Livro nao encontrado.\n");
+}
+
+int hasLoans(ListBook *list, char email[])
+{
+    ListBook *aux=list;
+
+    while(aux != NULL)
+    {
+        if(aux->info.status==1 && strcmp(aux->info.email,email)==0)
+        {
+            return 1;
+        }
+        aux=aux->next;
+    }
+    return 0;
 }
 
 void returnBook(ListBook *list, int code)

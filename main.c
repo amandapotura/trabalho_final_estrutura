@@ -263,7 +263,10 @@ int main()
                             printf("Email do usuario: ");
                             scanf("%99s", email);
 
-                            removeUser(&users, email);
+                            if (hasLoans(books, email) == 1)
+                                printf("Esse usuario tem pendencias. Nao pode ser excluido.\n");
+                            else
+                                removeUser(&users, email);
                             break;
 
                         case 0:
