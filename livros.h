@@ -1,0 +1,29 @@
+#include "usuarios.h"
+struct book
+{
+    char title[100];
+    char author[100];
+    int year;
+    int code;
+    int status; // 0 está disponível e 1 está emprestado
+    char email[100];
+};
+typedef struct book Book;
+
+struct listBook
+{
+    Book info;
+    struct listBook *next;
+};
+typedef struct listBook ListBook;
+
+void initListBook(ListBook **);
+void insertBook(ListBook **, Book);
+void consultBook(ListBook *, int);
+void consultBookAuthor(ListBook *, char []);
+void updateBook(ListBook *, int);
+void removeBook(ListBook **, int);
+void loanBook(ListBook *, ListUser *, int, char []);
+void returnBook(ListBook *, int);
+void consultLoans(ListBook *, char []);
+void freeListBook(ListBook **);
