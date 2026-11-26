@@ -81,6 +81,17 @@ int main()
                             strcpy(book.email, "");
 
                             insertBook(&books, book);
+                            ListBook *aux = books;
+
+printf("\n===== ORDEM DOS LIVROS =====\n");
+
+while (aux != NULL)
+{
+    printf("Codigo: %d | Titulo: %s\n",
+           aux->info.code, aux->info.title);
+
+    aux = aux->next;
+}
                             break;
                         }
 
