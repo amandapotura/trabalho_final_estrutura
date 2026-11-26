@@ -1,4 +1,7 @@
+#ifndef LIVROS_H
+#define LIVROS_H
 #include "usuarios.h"
+
 struct book
 {
     char title[100];
@@ -28,3 +31,5 @@ void loanBook(ListBook *, ListUser *, int, char []);
 void returnBook(ListBook *, int);
 void consultLoans(ListBook *, char []);
 void freeListBook(ListBook **);
+
+#endif

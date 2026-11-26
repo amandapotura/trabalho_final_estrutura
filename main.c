@@ -1,9 +1,38 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "livros.h"
 #include "usuarios.h"
+
+/*
+ * Utilizacao de LLM (ChatGPT):
+ * Utilizada como apoio na implementacao dos menus
+ * e testes realizados durante a execução.
+ */
+
+int livroDisponivel(ListBook *list, int code)
+{
+    ListBook *aux = list;
+
+    while (aux != NULL)
+    {
+        if (aux->info.code == code)
+        {
+            if (aux->info.status == 1)
+            {
+                printf("Livro ja esta emprestado!\n");
+                return 0;
+            }
+
+            return 1;
+        }
+
+        aux = aux->next;
+    }
+
+    printf("Livro nao encontrado!\n");
+    return 0;
+}
 
 int main()
 {
@@ -14,6 +43,7 @@ int main()
     initListUser(&users);
 
     int opcao, opcaoCadastro, opcaoConsulta;
+    int opcaoConsultaLivro, opcaoConsultaUsuario;
     int opcaoAtualizacao, opcaoExclusao;
     int code;
 
@@ -55,7 +85,6 @@ int main()
                     if (scanf("%d", &opcaoCadastro) != 1)
                     {
                         printf("Entrada invalida!\n");
-                        opcaoCadastro = 0;
                         break;
                     }
 
@@ -66,16 +95,20 @@ int main()
                             Book book;
 
                             printf("Titulo do livro: ");
-                            scanf(" %99[^\n]", book.title);
+                            if (scanf(" %99[^\n]", book.title) != 1)
+                                break;
 
                             printf("Autor do livro: ");
-                            scanf(" %99[^\n]", book.author);
+                            if (scanf(" %99[^\n]", book.author) != 1)
+                                break;
 
                             printf("Ano de publicacao: ");
-                            scanf("%d", &book.year);
+                            if (scanf("%d", &book.year) != 1)
+                                break;
 
                             printf("Codigo do livro: ");
-                            scanf("%d", &book.code);
+                            if (scanf("%d", &book.code) != 1)
+                                break;
 
                             book.status = 0;
                             strcpy(book.email, "");
@@ -89,10 +122,12 @@ int main()
                             User user;
 
                             printf("Nome do usuario: ");
-                            scanf(" %99[^\n]", user.name);
+                            if (scanf(" %99[^\n]", user.name) != 1)
+                                break;
 
                             printf("Email do usuario: ");
-                            scanf("%99s", user.email);
+                            if (scanf("%99s", user.email) != 1)
+                                break;
 
                             insertUser(&users, user);
                             break;
@@ -118,57 +153,133 @@ int main()
                 do
                 {
                     printf("\n========== CONSULTAS ==========\n"
-                           "1 - Consultar livro por codigo\n"
-                           "2 - Consultar livros por autor\n"
-                           "3 - Consultar usuario por email\n"
-                           "4 - Consultar usuarios por nome\n"
-                           "5 - Consultar emprestimos por email\n"
+                           "1 - Livros\n"
+                           "2 - Usuarios\n"
+                           "3 - Emprestimos\n"
                            "0 - Voltar\n"
                            "Escolha uma opcao: ");
 
                     if (scanf("%d", &opcaoConsulta) != 1)
                     {
                         printf("Entrada invalida!\n");
-                        opcaoConsulta = 0;
                         break;
                     }
 
                     switch (opcaoConsulta)
                     {
+                        // Consulta de livros
                         case 1:
-                            printf("Codigo do livro: ");
-                            scanf("%d", &code);
+                        {
+                            do
+                            {
+                                printf("\n========== CONSULTA DE LIVROS ==========\n"
+                                       "1 - Consultar por codigo\n"
+                                       "2 - Consultar por autor\n"
+                                       "0 - Voltar\n"
+                                       "Escolha uma opcao: ");
 
-                            consultBook(books, code);
+                                if (scanf("%d", &opcaoConsultaLivro) != 1)
+                                {
+                                    printf("Entrada invalida!\n");
+                                    break;
+                                }
+
+                                switch (opcaoConsultaLivro)
+                                {
+                                    case 1:
+                                        printf("Codigo do livro: ");
+
+                                        if (scanf("%d", &code) != 1)
+                                            break;
+
+                                        consultBook(books, code);
+                                        break;
+
+                                    case 2:
+                                        printf("Autor do livro: ");
+
+                                        if (scanf(" %99[^\n]", author) != 1)
+                                            break;
+
+                                        consultBookAuthor(books, author);
+                                        break;
+
+                                    case 0:
+                                        printf("Voltando...\n");
+                                        break;
+
+                                    default:
+                                        printf("Opcao invalida!\n");
+                                        break;
+                                }
+
+                            } while (opcaoConsultaLivro != 0);
+
                             break;
+                        }
 
+                        // Consulta de usuarios
                         case 2:
-                            printf("Autor do livro: ");
-                            scanf(" %99[^\n]", author);
+                        {
+                            do
+                            {
+                                printf("\n========== CONSULTA DE USUARIOS ==========\n"
+                                       "1 - Consultar por email\n"
+                                       "2 - Consultar por nome\n"
+                                       "0 - Voltar\n"
+                                       "Escolha uma opcao: ");
 
-                            consultBookAuthor(books, author);
+                                if (scanf("%d", &opcaoConsultaUsuario) != 1)
+                                {
+                                    printf("Entrada invalida!\n");
+                                    break;
+                                }
+
+                                switch (opcaoConsultaUsuario)
+                                {
+                                    case 1:
+                                        printf("Email do usuario: ");
+
+                                        if (scanf("%99s", email) != 1)
+                                            break;
+
+                                        consultUserEmail(users, email);
+                                        break;
+
+                                    case 2:
+                                        printf("Nome do usuario: ");
+
+                                        if (scanf(" %99[^\n]", name) != 1)
+                                            break;
+
+                                        consultUserName(users, name);
+                                        break;
+
+                                    case 0:
+                                        printf("Voltando...\n");
+                                        break;
+
+                                    default:
+                                        printf("Opcao invalida!\n");
+                                        break;
+                                }
+
+                            } while (opcaoConsultaUsuario != 0);
+
                             break;
+                        }
 
+                        // Consulta de emprestimos
                         case 3:
+                        {
                             printf("Email do usuario: ");
-                            scanf("%99s", email);
 
-                            consultUserEmail(users, email);
-                            break;
-
-                        case 4:
-                            printf("Nome do usuario: ");
-                            scanf(" %99[^\n]", name);
-
-                            consultUserName(users, name);
-                            break;
-
-                        case 5:
-                            printf("Email do usuario: ");
-                            scanf("%99s", email);
+                            if (scanf("%99s", email) != 1)
+                                break;
 
                             consultLoans(books, email);
                             break;
+                        }
 
                         case 0:
                             printf("Voltando ao menu principal...\n");
@@ -198,7 +309,6 @@ int main()
                     if (scanf("%d", &opcaoAtualizacao) != 1)
                     {
                         printf("Entrada invalida!\n");
-                        opcaoAtualizacao = 0;
                         break;
                     }
 
@@ -206,14 +316,18 @@ int main()
                     {
                         case 1:
                             printf("Codigo do livro: ");
-                            scanf("%d", &code);
+
+                            if (scanf("%d", &code) != 1)
+                                break;
 
                             updateBook(books, code);
                             break;
 
                         case 2:
                             printf("Email do usuario: ");
-                            scanf("%99s", email);
+
+                            if (scanf("%99s", email) != 1)
+                                break;
 
                             updateUser(users, email);
                             break;
@@ -246,7 +360,6 @@ int main()
                     if (scanf("%d", &opcaoExclusao) != 1)
                     {
                         printf("Entrada invalida!\n");
-                        opcaoExclusao = 0;
                         break;
                     }
 
@@ -254,19 +367,30 @@ int main()
                     {
                         case 1:
                             printf("Codigo do livro: ");
-                            scanf("%d", &code);
+
+                            if (scanf("%d", &code) != 1)
+                                break;
 
                             removeBook(&books, code);
                             break;
 
                         case 2:
                             printf("Email do usuario: ");
-                            scanf("%99s", email);
 
+                            if (scanf("%99s", email) != 1)
+                                break;
+
+                            // Verifica se existem emprestimos ativos
                             if (hasLoans(books, email) == 1)
-                                printf("Esse usuario tem pendencias. Nao pode ser excluido.\n");
+                            {
+                                printf("Esse usuario tem pendencias. "
+                                       "Nao pode ser excluido.\n");
+                            }
                             else
+                            {
                                 removeUser(&users, email);
+                            }
+
                             break;
 
                         case 0:
@@ -289,12 +413,22 @@ int main()
                 printf("\n========== EMPRESTIMO ==========\n");
 
                 printf("Codigo do livro: ");
-                scanf("%d", &code);
 
-                printf("Email do usuario: ");
-                scanf("%99s", email);
+                if (scanf("%d", &code) != 1)
+                    break;
 
-                loanBook(books, users, code, email);
+                // Solicita o email somente se o livro
+                // existir e estiver disponivel
+                if (livroDisponivel(books, code) == 1)
+                {
+                    printf("Email do usuario: ");
+
+                    if (scanf("%99s", email) != 1)
+                        break;
+
+                    loanBook(books, users, code, email);
+                }
+
                 break;
             }
 
@@ -304,7 +438,9 @@ int main()
                 printf("\n========== DEVOLUCAO ==========\n");
 
                 printf("Codigo do livro: ");
-                scanf("%d", &code);
+
+                if (scanf("%d", &code) != 1)
+                    break;
 
                 returnBook(books, code);
                 break;

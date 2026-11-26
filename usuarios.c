@@ -85,7 +85,7 @@ void updateUser(ListUser *list, char email[])
         if(strcmp(aux->info.email,email)==0)
         {
             printf("Digite o nome atualizado: \n");
-            scanf(" %99[^\n]s", aux->info.name);
+            scanf(" %99[^\n]", aux->info.name);
             return;
         }      
         
@@ -94,7 +94,7 @@ void updateUser(ListUser *list, char email[])
     printf("Usuario nao encontrado");
 }
 
-void removeUser(ListUser **list, char email[]) // emprestado verificar se tem livro
+void removeUser(ListUser **list, char email[]) 
 { 
     if (*list==NULL)
     {
@@ -109,6 +109,7 @@ void removeUser(ListUser **list, char email[]) // emprestado verificar se tem li
     {
         *list = aux->next;
         free(aux);
+        printf("Usuario excluido com sucesso!\n");
         return;
     }
 
@@ -126,7 +127,7 @@ void removeUser(ListUser **list, char email[]) // emprestado verificar se tem li
     
     ant->next=aux->next;
     free(aux);
-
+    printf("Usuario excluido com sucesso!\n");
 }
 
 void freeListUser(ListUser **list)

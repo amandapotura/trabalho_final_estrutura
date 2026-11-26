@@ -1,3 +1,6 @@
+#ifndef USUARIOS_H
+#define USUARIOS_H
+
 struct user
 {
     char name[100];
@@ -19,3 +22,5 @@ void consultUserName(ListUser *, char []);
 void updateUser(ListUser *, char []);
 void removeUser(ListUser **, char []);
 void freeListUser(ListUser **);
+
+#endif

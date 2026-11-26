@@ -121,13 +121,13 @@ void updateBook(ListBook *list, int code)
             if (opcao == 1)
             {
                 printf("Digite o titulo atualizado: \n");
-                scanf(" %99[^\n]s", aux->info.title);
+                scanf(" %99[^\n]", aux->info.title);
             }   
 
             if (opcao == 2)
             {
                 printf("Digite o autor atualizado: \n");
-                scanf(" %99[^\n]s", aux->info.author);        
+                scanf(" %99[^\n]", aux->info.author);        
             }
 
             if (opcao == 3)
@@ -170,6 +170,7 @@ void removeBook(ListBook **list, int code)
         }
         *list = aux->next;
         free(aux);
+        printf("Livro excluido com sucesso!\n");
         return;
     }
 
@@ -193,6 +194,7 @@ void removeBook(ListBook **list, int code)
 
     ant->next=aux->next;
     free(aux);
+    printf("Livro excluido com sucesso!\n");
 
 }
 
