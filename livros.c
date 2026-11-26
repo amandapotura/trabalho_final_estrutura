@@ -121,13 +121,13 @@ void updateBook(ListBook *list, int code)
             if (opcao == 1)
             {
                 printf("Digite o titulo atualizado: \n");
-                scanf("%99s", aux->info.title);
+                scanf(" %99[^\n]s", aux->info.title);
             }   
 
             if (opcao == 2)
             {
                 printf("Digite o autor atualizado: \n");
-                scanf("%99s", aux->info.author);        
+                scanf(" %99[^\n]s", aux->info.author);        
             }
 
             if (opcao == 3)

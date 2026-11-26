@@ -85,7 +85,7 @@ void updateUser(ListUser *list, char email[])
         if(strcmp(aux->info.email,email)==0)
         {
             printf("Digite o nome atualizado: \n");
-            scanf("%99s", aux->info.name);
+            scanf(" %99[^\n]s", aux->info.name);
             return;
         }      
         
